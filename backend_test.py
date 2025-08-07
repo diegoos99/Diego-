@@ -222,7 +222,7 @@ def run_all_tests():
     test_results = {}
     
     # Test individual endpoints
-    test_results["root_endpoint"] = test_root_endpoint()
+    test_results["api_root_endpoint"] = test_root_endpoint()
     print()
     
     test_results["universities_endpoint"] = test_universities_endpoint()
