@@ -15,22 +15,22 @@ BACKEND_URL = "https://f37bbdfd-7ad6-4fdb-b0fe-ff0706900269.preview.emergentagen
 
 def test_root_endpoint():
     """Test the root endpoint"""
-    print("🔍 Testing root endpoint...")
+    print("🔍 Testing API root endpoint...")
     try:
-        response = requests.get(f"{BACKEND_URL.replace('/api', '')}/", timeout=10)
+        response = requests.get(f"{BACKEND_URL}/", timeout=10)
         if response.status_code == 200:
             data = response.json()
             if "message" in data:
-                print("✅ Root endpoint working")
+                print("✅ API root endpoint working")
                 return True
             else:
-                print("❌ Root endpoint response missing message field")
+                print("❌ API root endpoint response missing message field")
                 return False
         else:
-            print(f"❌ Root endpoint failed with status: {response.status_code}")
+            print(f"❌ API root endpoint failed with status: {response.status_code}")
             return False
     except Exception as e:
-        print(f"❌ Root endpoint error: {str(e)}")
+        print(f"❌ API root endpoint error: {str(e)}")
         return False
 
 def test_universities_endpoint():
