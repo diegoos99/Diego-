@@ -8,8 +8,12 @@ import asyncio
 import aiohttp
 import uuid
 from datetime import datetime
-from emergentintegrations.llm.chat import LlmChat, UserMessage
 import logging
+
+# Disable aiohttp transport for litellm to avoid compatibility issues
+os.environ["DISABLE_AIOHTTP_TRANSPORT"] = "True"
+
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 app = FastAPI()
 
