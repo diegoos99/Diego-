@@ -158,7 +158,7 @@ async def analyze_with_gemini(content, university_name):
         logger.error(f"Error analyzing with Gemini: {str(e)}")
         return '{"cursos": []}'
 
-@app.get("/")
+@app.get("/api/")
 def read_root():
     return {"message": "University Course Finder API"}
 
